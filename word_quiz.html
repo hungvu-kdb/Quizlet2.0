@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Word Quiz</title>
+  <style>
+    /* Add your custom CSS styles here */
+  </style>
+</head>
+<body>
+  <h1>Word Quiz</h1>
+  
+  <div id="quiz-container">
+    <h2 id="meaning"></h2>
+    <input type="text" id="answer" placeholder="Enter your answer">
+    <button onclick="checkAnswer()">Submit</button>
+    <p id="result"></p>
+    <button onclick="nextWord()" disabled id="nextButton">Next</button>
+  </div>
+  
+  <script>
+    // Define your word data in JavaScript
+    var bagOfWords = ["word1", "word2", "word3"];
+    var meanings = ["meaning1", "meaning2", "meaning3"];
+    
+    var currentWordIndex = 0;
+    var totalWords = bagOfWords.length;
+    var rightAnswer = bagOfWords[currentWordIndex];
+    
+    var meaningElement = document.getElementById("meaning");
+    var answerElement = document.getElementById("answer");
+    var resultElement = document.getElementById("result");
+    var nextButton = document.getElementById("nextButton");
+    
+    function checkAnswer() {
+      var userAnswer = answerElement.value.trim();
+      
+      if (userAnswer === rightAnswer) {
+        resultElement.textContent = "Correct";
+        nextButton.disabled = false;
+      } else {
+        resultElement.textContent = "Wrong";
+        nextButton.disabled = true;
+      }
+    }
+    
+    function nextWord() {
+      currentWordIndex++;
+      
+      if (currentWordIndex < totalWords) {
+        rightAnswer = bagOfWords[currentWordIndex];
+        meaningElement.textContent = meanings[currentWordIndex];
+        answerElement.value = "";
+        resultElement.textContent = "";
+        nextButton.disabled = true;
+      } else {
+        meaningElement.textContent = "Quiz Finished";
+        answerElement.disabled = true;
+        document.getElementById("quiz-container").removeChild(nextButton);
+      }
+    }
+    
+    // Display the first word meaning
+    meaningElement.textContent = meanings[currentWordIndex];
+  </script>
+</body>
+</html>
