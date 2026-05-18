@@ -311,6 +311,7 @@ header h1 {
     font-style: italic;
     color: #dc0000;
     border: 1px solid #333;
+    display: none; /* Hidden by default */
 }
 
 .back-btn, .restart-btn {

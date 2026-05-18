@@ -116,6 +116,7 @@ function nextQuestion() {
     document.getElementById('feedback').innerHTML = '';
     document.getElementById('feedback').className = 'feedback';
     document.getElementById('usage').innerHTML = '';
+    document.getElementById('usage').style.display = 'none'; // Hide usage box
     
     // Get random word from queue
     const randomIndex = Math.floor(Math.random() * wordsQueue.length);
@@ -164,8 +165,9 @@ function checkWritingAnswer() {
         wordsQueue.push(currentWord);
     }
     
-    // Show usage
+    // Show usage box after submission
     usageEl.textContent = `Usage: ${currentWord.usage.replace(/<>/g, correctAnswer)}`;
+    usageEl.style.display = 'block';
 }
 
 function generateMultipleChoice() {
@@ -227,8 +229,9 @@ function checkMultipleChoice(selectedMeaning, btnElement) {
         wordsQueue.push(currentWord);
     }
     
-    // Show usage
+    // Show usage box after submission
     usageEl.textContent = `Usage: ${currentWord.usage.replace(/<>/g, correctAnswer)}`;
+    usageEl.style.display = 'block';
     
     setTimeout(() => {
         nextQuestion();
