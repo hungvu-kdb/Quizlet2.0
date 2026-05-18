@@ -1,0 +1,4 @@
+word;type;meaning;usage
+perpetuity;noun;constant stream of identical cash flows with no end date. In valuation, the "perpetuity formula" is used to calculate the present value of these infinite payments, often applied when determining the terminal value of a company in a Discounted Cash Flow (DCF) model.;The valuation of most mature companies assumes they will continue to generate cash flows in <>.
+annuity;noun;a fixed amount of money paid to someone every year, usually until their death, or the insurance agreement or investment that provides the money that is paid;This company does not have <> policy.
+amortizing bond;noun;pay a level amount each period, including its maturity period, each payment includes some portion of the principle;3

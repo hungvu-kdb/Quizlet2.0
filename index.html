@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vocabulary Learning App</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📚 Vocabulary Learning</h1>
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressBar"></div>
+            </div>
+            <p class="progress-text" id="progressText">0 / 0</p>
+        </header>
+
+        <div class="mode-selection" id="modeSelection">
+            <h2>Choose Learning Mode</h2>
+            <div class="mode-buttons">
+                <button class="mode-btn" onclick="startMode('writing')">
+                    <span class="icon">✍️</span>
+                    <h3>Writing Mode</h3>
+                    <p>Type the word from its meaning</p>
+                </button>
+                <button class="mode-btn" onclick="startMode('multiple')">
+                    <span class="icon">🎯</span>
+                    <h3>Multiple Choice</h3>
+                    <p>Select the correct meaning</p>
+                </button>
+            </div>
+            
+            <div class="settings">
+                <label for="repetitions">Repetitions per word:</label>
+                <select id="repetitions">
+                    <option value="1">1x</option>
+                    <option value="2">2x</option>
+                    <option value="3" selected>3x</option>
+                    <option value="4">4x</option>
+                    <option value="5">5x</option>
+                </select>
+            </div>
+
+            <div class="file-upload">
+                <label for="vocabFile">Load vocabulary file:</label>
+                <input type="file" id="vocabFile" accept=".csv,.txt">
+                <p class="file-info">Default: camp_2026_1000</p>
+            </div>
+        </div>
+
+        <div class="quiz-container" id="quizContainer" style="display: none;">
+            <div class="card">
+                <div class="word-type" id="wordType"></div>
+                <div class="question" id="question"></div>
+                
+                <!-- Writing Mode -->
+                <div id="writingMode" style="display: none;">
+                    <input type="text" id="answerInput" placeholder="Type your answer..." autocomplete="off">
+                    <button class="submit-btn" onclick="checkWritingAnswer()">Submit</button>
+                </div>
+
+                <!-- Multiple Choice Mode -->
+                <div id="multipleMode" style="display: none;">
+                    <div class="options" id="options"></div>
+                </div>
+
+                <div class="feedback" id="feedback"></div>
+                <div class="usage" id="usage"></div>
+            </div>
+
+            <button class="back-btn" onclick="backToMenu()">← Back to Menu</button>
+        </div>
+
+        <div class="completion" id="completion" style="display: none;">
+            <div class="celebration">
+                <h2>🎉 Congratulations!</h2>
+                <p>You've completed all words!</p>
+                <button class="restart-btn" onclick="backToMenu()">Learn Again</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
