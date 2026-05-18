@@ -5,6 +5,7 @@ let wordsQueue = [];
 let currentWord = null;
 let correctAnswer = '';
 let repetitions = 3;
+let previousUniqueCount = 0;
 
 // Default vocabulary data
 const defaultVocab = `index;word;type;meaning;usage
@@ -88,6 +89,9 @@ function startMode(mode) {
         wordsQueue.push(...vocabulary);
     }
     shuffleArray(wordsQueue);
+    
+    // Initialize previous count
+    previousUniqueCount = new Set(wordsQueue.map(w => w.word)).size;
     
     // Hide mode selection, show quiz
     document.getElementById('modeSelection').style.display = 'none';
@@ -247,6 +251,36 @@ function updateProgress() {
     const percentage = (completed / total) * 100;
     document.getElementById('progressBar').style.width = percentage + '%';
     document.getElementById('progressText').textContent = `${remaining} / ${uniqueRemaining} unique words remaining`;
+    
+    // Show animation if unique count changed
+    if (previousUniqueCount !== uniqueRemaining && previousUniqueCount !== 0) {
+        const change = uniqueRemaining - previousUniqueCount;
+        showCountAnimation(change);
+    }
+    
+    previousUniqueCount = uniqueRemaining;
+}
+
+function showCountAnimation(change) {
+    const container = document.querySelector('.progress-animation');
+    
+    // Remove any existing animation
+    const existingAnimation = container.querySelector('.count-change');
+    if (existingAnimation) {
+        existingAnimation.remove();
+    }
+    
+    // Create new animation element
+    const animationEl = document.createElement('span');
+    animationEl.className = 'count-change ' + (change > 0 ? 'positive' : 'negative');
+    animationEl.textContent = change > 0 ? `+${change}` : change;
+    
+    container.appendChild(animationEl);
+    
+    // Remove after animation completes
+    setTimeout(() => {
+        animationEl.remove();
+    }, 1000);
 }
 
 function showCompletion() {
@@ -260,6 +294,7 @@ function backToMenu() {
     document.getElementById('completion').style.display = 'none';
     document.getElementById('progressBar').style.width = '0%';
     document.getElementById('progressText').textContent = '0 / 0';
+    previousUniqueCount = 0; // Reset counter
 }
 
 function shuffleArray(array) {

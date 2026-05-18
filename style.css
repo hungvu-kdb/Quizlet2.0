@@ -184,6 +184,41 @@ header h1 {
     font-weight: 700;
 }
 
+.progress-animation {
+    position: relative;
+    display: inline-block;
+}
+
+.count-change {
+    position: absolute;
+    top: -10px;
+    right: -40px;
+    font-size: 1.5em;
+    font-weight: 700;
+    opacity: 0;
+    pointer-events: none;
+    animation: floatUp 1s ease-out;
+}
+
+.count-change.positive {
+    color: #dc0000;
+}
+
+.count-change.negative {
+    color: #4CAF50;
+}
+
+@keyframes floatUp {
+    0% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+    100% {
+        opacity: 0;
+        transform: translateY(-30px);
+    }
+}
+
 .quiz-container {
     background: white;
     padding: 40px;
